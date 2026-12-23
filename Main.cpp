@@ -141,11 +141,11 @@ int main()//프레임
 		float PlayerPecent = (float)(rand() % 100 + 1) / 100.0f;
 		float Monsterpecent = (float)(rand() % 100 + 1) / 100.0f;
 
-		float AttackP = PlayerAttack * PlayerPecent;
+		float PlayerAttack = PlayerAttack * PlayerPecent;
 
-		float AttackM = MonsterAttack * Monsterpecent;
+		float MonsterAttack = MonsterAttack * Monsterpecent;
 
-		float a = (int)((AttackM)-(0.3f * AttackP);
+		float a = (int)((MonsterAttack)-(0.3f * PlayerAttack);
 
 
 		
@@ -155,17 +155,24 @@ int main()//프레임
 		{//tick
 
 		case 1:
-			MonsterHP -= (int)(AttackP);
-			PlayerHP -= (int)(AttackM);
+			
+			PlayerHP -= (int)(MonsterAttack);
+			MonsterHP -= (int)(PlayerAttack);
 			break;
 
 		case 2:
 			
 			
-			1
+			
 
-			MonsterHP -= (int)((AttackP) - (0.3f* AttackM));
-			PlayerHP -= (int)((AttackM)-(0.3f * AttackP));
+			
+			
+			PlayerHP -= (int)((MonsterAttack)-(0.3f * PlayerAttack));
+			MonsterHP -= (int)((PlayerAttack)-(0.3f * MonsterAttack));
+
+		default:
+
+			break;
 		
 		} 
 		
